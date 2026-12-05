@@ -4,6 +4,6 @@ mod trainer;
 mod user;
 
 pub use pokedex::Pokedex;
-pub use pokemon::Pokemon;
-pub use trainer::Trainer;
+pub use pokemon::{Pokemon, PokemonFactory, sprite_url};
+pub use trainer::{Trainer, TrainerFactory};
 pub use user::{User, UserFactory};

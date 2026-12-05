@@ -1,4 +1,4 @@
-use laravel::model::{HasMany, model};
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
 use crate::models::Pokemon;
@@ -15,4 +15,17 @@ pub struct Trainer {
 
     #[has_many]
     pub pokemons: HasMany<Pokemon>,
+}
+
+#[factory(Trainer)]
+pub struct TrainerFactory;
+
+impl TrainerFactory {
+    fn definition(fake: &mut Faker) -> impl IntoCreate<Trainer> {
+        create!(Trainer {
+            name: fake.first_name(),
+            genre: fake.boolean(50),
+            level: fake.number(1..=99),
+        })
+    }
 }
