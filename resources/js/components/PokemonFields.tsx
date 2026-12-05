@@ -1,4 +1,4 @@
-import { type Pokedex, type Pokemon, type Trainer, toDateTimeLocal } from '../types/models';
+import { dexNumber, type Pokedex, type Pokemon, type Trainer, toDateTimeLocal } from '../types/models';
 import { Field, inputClass } from './ui';
 
 interface Props {
@@ -17,7 +17,7 @@ export default function PokemonFields({ errors, pokedex, trainers, pokemon }: Pr
                         <option value="">Select a pokemon ...</option>
                         {pokedex.map((species) => (
                             <option key={species.id} value={species.id}>
-                                #{String(species.id).padStart(3, '0')} {species.name}
+                                {dexNumber(species.id)} {species.name}
                             </option>
                         ))}
                     </select>

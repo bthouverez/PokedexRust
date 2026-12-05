@@ -1,6 +1,22 @@
 export interface Pokedex {
     id: number;
     name: string;
+    pokemons?: Pokemon[];
+    pokemons_count?: number;
+}
+
+const sprites = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon';
+
+export function spriteUrl(id: number, shiny = false): string {
+    return `${sprites}/${shiny ? 'shiny/' : ''}${id}.png`;
+}
+
+export function artworkUrl(id: number): string {
+    return `${sprites}/other/official-artwork/${id}.png`;
+}
+
+export function dexNumber(id: number): string {
+    return `#${String(id).padStart(3, '0')}`;
 }
 
 export interface Trainer {

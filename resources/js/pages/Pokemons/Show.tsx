@@ -2,7 +2,7 @@ import { Link } from '@inertiajs/react';
 
 import { ButtonLink, Card, DeleteButton } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
-import { formatDate, genreLabel, type Pokemon } from '../../types/models';
+import { dexNumber, formatDate, genreLabel, type Pokemon } from '../../types/models';
 
 interface Props {
     pokemon: Pokemon;
@@ -25,7 +25,11 @@ export default function Show({ pokemon, previous, next }: Props) {
                         <dt className="font-semibold">ID</dt>
                         <dd>{pokemon.id}</dd>
                         <dt className="font-semibold">Pokédex</dt>
-                        <dd>#{String(pokemon.pokedex_id).padStart(3, '0')}</dd>
+                        <dd>
+                            <Link href={`/pokedex/${pokemon.pokedex_id}`} className="text-poke-blue hover:underline">
+                                {dexNumber(pokemon.pokedex_id)}
+                            </Link>
+                        </dd>
                         <dt className="font-semibold">Height</dt>
                         <dd>{pokemon.height} m</dd>
                         <dt className="font-semibold">Weight</dt>

@@ -23,6 +23,7 @@ export default function AppLayout({ title, children }: Props) {
                     </Link>
 
                     <ul className="flex items-center gap-3">
+                        <NavLink href="/pokedex">Pokédex</NavLink>
                         <NavLink href="/pokemons">Pokemons</NavLink>
                         <NavLink href="/trainers">Trainers</NavLink>
                     </ul>
