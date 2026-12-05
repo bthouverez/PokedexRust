@@ -1,34 +1,156 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Pokédex — version Laravel for Rust
 
-## About Laravel
+Portage en **Laravel for Rust** de l'application Laravel PHP [PokedexORT2627](https://github.com/bthouverez/PokedexORT2627) :
 
-Laravel for Rust is a full-stack web framework built for ambitious applications. We believe building software should be a productive, rewarding experience from day one. Laravel gives you everything you need out of the box by handling the foundational pieces of modern web development, such as:
+- un CRUD **Trainers** (dresseurs) ;
+- un CRUD **Pokemons** (les pokémons « réels », chacun avec sa taille, son poids, son niveau…) ;
+- une table **Pokedex** de référence avec les 151 espèces de la version Rouge/Bleu.
 
-- [Simple, fast routing engine](https://laravel.com/rust/docs/routing).
-- Modern frontends in React or Vue with [Inertia](https://laravel.com/rust/docs/inertia).
-- Expressive [request validation](https://laravel.com/rust/docs/validation).
-- Multiple back-ends for [session](https://laravel.com/rust/docs/session) and [cache](https://laravel.com/rust/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/rust/docs/models).
-- Database agnostic [schema migrations](https://laravel.com/rust/docs/migrations).
-- [Robust background job processing](https://laravel.com/rust/docs/queues).
-- [Concurrent task management](https://laravel.com/rust/docs/tasks).
-- [Durable, fault-tolerant workflows](https://laravel.com/rust/docs/workflows).
-- [Real-time event broadcasting](https://laravel.com/rust/docs/broadcasting).
+Le front utilise la stack standard du framework : **Inertia + React + TypeScript + Tailwind**.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## 1. Prérequis (Windows)
 
-Laravel for Rust has extensive and thorough [documentation](https://laravel.com/rust/docs), making it a breeze to get started with the framework. If you're new to Laravel for Rust, start with the [installation guide](https://laravel.com/rust/docs/installation).
+| Outil | Pourquoi | Installation |
+|---|---|---|
+| **Rust** | compilateur + `cargo` (l'équivalent de `composer`) | https://rustup.rs |
+| **Visual Studio Build Tools** (charge de travail « Développement Desktop en C++ ») | Rust a besoin de l'éditeur de liens `link.exe` de Microsoft | https://visualstudio.microsoft.com/fr/visual-cpp-build-tools/ |
+| **Node.js** (LTS) | compiler le front React/TS avec Vite | https://nodejs.org |
+| **PostgreSQL** | la base de données | https://www.postgresql.org/download/windows/ |
+| **Git** | — | https://git-scm.com |
+| **Laravel CLI** (≥ 0.5) | la commande `laravel` (l'équivalent de `php artisan`) | https://laravel.com/rust/docs/installation |
 
-## Code of Conduct
+Vérifier :
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```powershell
+cargo --version; node --version; laravel --version
+```
 
-## Security Vulnerabilities
+## 2. Installation
 
-Please review [our security policy](https://github.com/laravel/rust/security/policy) on how to report security vulnerabilities.
+```powershell
+git clone <url-du-repo> pokedex
+cd pokedex
+npm install
+laravel key:generate
+```
 
-## License
+`laravel key:generate` crée le fichier `.env` à partir de `.env.example` et y écrit une clé `APP_KEY`.
 
-Laravel for Rust is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Ouvrir `.env` et adapter la connexion à Postgres (mot de passe, port) :
+
+```dotenv
+DATABASE_URL=postgres://postgres:MOT_DE_PASSE@127.0.0.1:5432/pokedex
+```
+
+Puis créer les tables et les remplir :
+
+```powershell
+laravel migrate:fresh --seed
+```
+
+Le seeder insère les 151 espèces du Pokédex, 13 dresseurs, 480 pokémons capturés et 20 pokémons sauvages.
+
+Lancer l'application :
+
+```powershell
+laravel dev
+```
+
+Puis ouvrir http://127.0.0.1:8000. `laravel dev` lance en même temps le serveur Rust (recompilé à chaque modification), Vite pour le front et le worker de queue.
+
+> Le premier `laravel dev` est long (plusieurs minutes) : Cargo compile toutes les dépendances. Les suivants sont rapides.
+
+## 3. Équivalences PHP ↔ Rust
+
+### Commandes
+
+| Laravel PHP | Laravel for Rust |
+|---|---|
+| `composer install` | (automatique : `cargo` télécharge les crates à la compilation) |
+| `php artisan serve` + `npm run dev` | `laravel dev` |
+| `php artisan key:generate` | `laravel key:generate` |
+| `php artisan make:migration create_x_table` | `laravel make:migration create_x_table` |
+| `php artisan migrate` | `laravel migrate` |
+| `php artisan migrate:fresh --seed` | `laravel migrate:fresh --seed` |
+| `php artisan db:seed` | `laravel db:seed` |
+| `php artisan route:list` | `laravel route:list` |
+| `php artisan test` | `cargo test` |
+| `php artisan list` | `laravel list` |
+
+### Fichiers
+
+| Laravel PHP | Laravel for Rust (ce projet) |
+|---|---|
+| `routes/web.php` | `src/routes/web.rs` |
+| `Route::resource('trainers', TrainerController::class)` | `resource!(trainers);` |
+| `app/Http/Controllers/TrainerController.php` | `src/http/handlers/trainers.rs` (une fonction `async` par action) |
+| `app/Http/Requests/StoreTrainerRequest.php` | struct `TrainerForm` avec `#[laravel::input]` et `#[validate(...)]`, dans le handler |
+| `app/Models/Trainer.php` | `src/models/trainer.rs` (`#[model]`) |
+| `database/factories/TrainerFactory.php` | dans le même fichier que le modèle (`#[factory]`) |
+| `database/migrations/*.php` | `database/migrations/*.rs` (pas de `down()` : migrations uniquement vers l'avant) |
+| `database/seeders/*.php` | `database/seeders/*.rs` (`#[seeder]`) |
+| `resources/views/*.blade.php` | `resources/js/pages/**/*.tsx` (composants React rendus via Inertia) |
+| `@extends('layout')` | `resources/js/layouts/AppLayout.tsx` |
+| `$errors`, `old('name')` | gérés automatiquement par le composant `<Form>` d'Inertia |
+| `session()->flash(...)` | `inertia::flash("toast", ...)` |
+| `$trainer->pokemons` (lazy loading) | **interdit** : il faut charger explicitement avec `.with(...)` ou `.load(...)` |
+| `tests/Feature/*.php` | `tests/*.rs` (`#[laravel::test]`) |
+
+## 4. Modèle de données
+
+```
+pokedex                 trainers                 pokemons
+--------                --------                 --------
+id (n° officiel)        id                       id
+name                    name                     pokedex_id  → pokedex.id
+                        genre (bool)             trainer_id  → trainers.id (nullable : null = sauvage)
+                        level                    height, weight (float)
+                        image (nullable)         image, life, genre, level
+                                                 captured_at, is_shiny
+```
+
+- Un **Trainer** a plusieurs **Pokemons** (`has_many`).
+- Un **Pokemon** appartient à une espèce du **Pokedex** et, éventuellement, à un **Trainer** (`belongs_to`).
+- Supprimer un dresseur relâche ses pokémons (`trainer_id` passe à `null`, ils deviennent sauvages).
+
+## 5. Tests
+
+```powershell
+cargo test
+```
+
+Chaque test tourne dans sa propre copie de la base (`pokedex_1`, `pokedex_2`…) : aucun risque d'abîmer vos données de dev.
+
+## 6. Pièges rencontrés sous Windows
+
+### « Accès refusé » sur `target\debug\app.exe`
+
+Windows interdit de remplacer un `.exe` en cours d'exécution. Si `laravel dev` tourne et qu'un autre `cargo` (tests, queue…) recompile en même temps dans le même dossier `target`, la compilation échoue.
+
+- Le script `dev:queue` de `package.json` compile donc dans son propre dossier : `--target-dir target/queue`.
+- Pour lancer les tests **pendant** que `laravel dev` tourne :
+
+  ```powershell
+  cargo test --target-dir target/test
+  ```
+
+### Postgres en français
+
+Avec une installation française, Postgres renvoie ses messages d'erreur en français dans un encodage non UTF-8. Le framework ne reconnaît plus alors des erreurs comme « la base n'existe pas » (ce qui casse notamment la création des bases de test). Solution : passer les messages de Postgres en anglais, une fois pour toutes, dans `psql` en tant que `postgres` :
+
+```sql
+ALTER SYSTEM SET lc_messages = 'C';
+SELECT pg_reload_conf();
+```
+
+### `link.exe` introuvable
+
+Les Build Tools C++ de Visual Studio ne sont pas installés (voir les prérequis). Après l'installation, rouvrir le terminal.
+
+## 7. Documentation
+
+- Laravel for Rust : https://laravel.com/rust/docs
+- Inertia : https://inertiajs.com
+- Sprites des pokémons : [PokeAPI/sprites](https://github.com/PokeAPI/sprites)

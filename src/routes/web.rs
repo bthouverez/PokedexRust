@@ -2,10 +2,10 @@ use laravel::http::middleware::PreventRequestForgery;
 use laravel::prelude::*;
 use laravel::routing::resource;
 
-use crate::http::handlers::{pokemons, trainers, welcome};
+use crate::http::handlers::{pokemons, trainers};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.redirect("/", "/pokemons");
 
     resource!(trainers);
     resource!(pokemons);
