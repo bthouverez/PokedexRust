@@ -7,8 +7,19 @@
 @source not '../../target';
 
 @theme {
-    --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+    --font-sans: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bangers', 'Fredoka', cursive;
+
+    --color-poke-red: #e3350d;
+    --color-poke-yellow: #ffcb05;
+    --color-poke-blue: #3b4cca;
+    --color-poke-green: #78c850;
+    --color-ink: #1a1a2e;
+
+    --shadow-cartoon: 4px 4px 0 0 var(--color-ink);
+}
+
+@utility bg-dots {
+    background-image: radial-gradient(rgb(26 26 46 / 0.12) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
 }

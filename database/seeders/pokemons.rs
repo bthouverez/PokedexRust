@@ -9,11 +9,7 @@ pub async fn pokemons() -> laravel::Result<()> {
 
     let trainers = Trainer::all().await?;
 
-    Pokemon::factory()
-        .count(480)
-        .recycle(&trainers)
-        .insert()
-        .await?;
+    Pokemon::factory().count(480).recycle(&trainers).insert().await?;
 
     Pokemon::factory().wild().count(20).insert().await?;
 
