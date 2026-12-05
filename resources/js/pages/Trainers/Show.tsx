@@ -1,3 +1,5 @@
+import { Link } from '@inertiajs/react';
+
 import { ButtonLink, Card, DeleteButton } from '../../components/ui';
 import AppLayout from '../../layouts/AppLayout';
 import { genreLabel, type Trainer } from '../../types/models';
@@ -42,16 +44,18 @@ export default function Show({ trainer }: Props) {
                     ) : (
                         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                             {pokemons.map((pokemon) => (
-                                <li
-                                    key={pokemon.id}
-                                    className="flex flex-col items-center rounded-xl border-2 border-ink/20 p-2 text-center"
-                                >
-                                    <img src={pokemon.image} alt={pokemon.pokedex?.name} width={96} height={96} />
-                                    <span className="font-semibold">
-                                        {pokemon.pokedex?.name}
-                                        {pokemon.is_shiny && ' ✨'}
-                                    </span>
-                                    <span className="text-sm">Level {pokemon.level}</span>
+                                <li key={pokemon.id}>
+                                    <Link
+                                        href={`/pokemons/${pokemon.id}`}
+                                        className="flex flex-col items-center rounded-xl border-2 border-ink/20 p-2 text-center transition hover:border-ink hover:bg-poke-yellow/20"
+                                    >
+                                        <img src={pokemon.image} alt={pokemon.pokedex?.name} width={96} height={96} />
+                                        <span className="font-semibold">
+                                            {pokemon.pokedex?.name}
+                                            {pokemon.is_shiny && ' ✨'}
+                                        </span>
+                                        <span className="text-sm">Level {pokemon.level}</span>
+                                    </Link>
                                 </li>
                             ))}
                         </ul>
