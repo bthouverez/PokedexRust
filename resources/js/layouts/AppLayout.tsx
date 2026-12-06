@@ -26,6 +26,7 @@ export default function AppLayout({ title, children }: Props) {
                         <NavLink href="/pokedex">Pokédex</NavLink>
                         <NavLink href="/pokemons">Pokemons</NavLink>
                         <NavLink href="/trainers">Trainers</NavLink>
+                        <NavLink href="/whos-that-pokemon">Quiz</NavLink>
                     </ul>
                 </nav>
             </header>
