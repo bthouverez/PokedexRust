@@ -79,3 +79,12 @@ export function toDateTimeLocal(iso: string): string {
 export function fromDateTimeLocal(value: string): string {
     return value === '' ? '' : new Date(value).toISOString();
 }
+
+// Accents, case, spaces and symbols are ignored: "melofee" matches "Mélofée", "nidoran" matches "Nidoran♀".
+export function normalize(name: string): string {
+    return name
+        .toLowerCase()
+        .replaceAll('œ', 'oe')
+        .normalize('NFD')
+        .replace(/[^a-z0-9]/g, '');
+}

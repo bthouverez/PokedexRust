@@ -17,6 +17,22 @@
     --color-ink: #1a1a2e;
 
     --shadow-cartoon: 4px 4px 0 0 var(--color-ink);
+
+    --animate-pop: pop 0.5s ease-out;
+
+    @keyframes pop {
+        0% {
+            transform: scale(0.3);
+            opacity: 0;
+        }
+        70% {
+            transform: scale(1.25);
+        }
+        100% {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
 }
 
 @utility bg-dots {

@@ -1,3 +1,4 @@
+pub mod catch_them_all;
 pub mod pokedex;
 pub mod pokemons;
 pub mod trainers;

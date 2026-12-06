@@ -3,7 +3,7 @@ import { type FormEvent, useEffect, useRef, useState } from 'react';
 
 import { inputClass } from '../components/ui';
 import AppLayout from '../layouts/AppLayout';
-import { artworkUrl, dexNumber, type Pokedex, spriteUrl } from '../types/models';
+import { artworkUrl, dexNumber, normalize, type Pokedex, spriteUrl } from '../types/models';
 
 interface Props {
     species: Pokedex[];
@@ -223,15 +223,6 @@ function pick(species: Pokedex[], recent: number[]): Pokedex {
     const pool = candidates.length > 0 ? candidates : species;
 
     return pool[Math.floor(Math.random() * pool.length)];
-}
-
-// Accents, case, spaces and symbols are ignored: "melofee" matches "Mélofée", "nidoran" matches "Nidoran♀".
-function normalize(name: string): string {
-    return name
-        .toLowerCase()
-        .replaceAll('œ', 'oe')
-        .normalize('NFD')
-        .replace(/[^a-z0-9]/g, '');
 }
 
 function mask(name: string): string {
