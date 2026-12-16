@@ -14,7 +14,7 @@ export default function AppLayout({ title, children }: Props) {
             <Head title={title} />
 
             <header className="border-b-4 border-ink bg-poke-red shadow-[0_6px_0_0_#1A1A2E]">
-                <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+                <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
                     <Link href="/pokemons" className="group flex items-center gap-3">
                         <Pokeball />
                         <span className="font-display text-3xl tracking-wider text-white [text-shadow:2px_2px_0_#1A1A2E]">
@@ -22,12 +22,13 @@ export default function AppLayout({ title, children }: Props) {
                         </span>
                     </Link>
 
-                    <ul className="flex items-center gap-3">
+                    <ul className="flex flex-wrap items-center justify-end gap-3">
                         <NavLink href="/pokedex">Pokédex</NavLink>
                         <NavLink href="/pokemons">Pokemons</NavLink>
                         <NavLink href="/trainers">Trainers</NavLink>
                         <NavLink href="/whos-that-pokemon">Quiz</NavLink>
                         <NavLink href="/catch-them-all">Catch 'em all</NavLink>
+                        <NavLink href="/memory">Memory</NavLink>
                     </ul>
                 </nav>
             </header>
